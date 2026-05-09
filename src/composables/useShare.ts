@@ -16,7 +16,7 @@ function createShareText(result: QuizResult) {
     ? t(`result.rarityTiers.${rarityMeta.tier}`, undefined, rarityMeta.tier)
     : '--'
   const displayProbability = formatCharacterProbability(result.matchProbability)
-  const siteUrl = 'https://acgti.tianxingleo.top'
+  const siteUrl = 'https://official.jxalk.cn'
 
   return [
     t('app.common.shareCode', { code: result.code }),

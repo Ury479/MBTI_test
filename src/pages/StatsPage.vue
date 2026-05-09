@@ -69,20 +69,6 @@ const overview = ref<OverviewData | null>(null)
 const archetypes = ref<RankedItem[]>([])
 const characters = ref<RankedItem[]>([])
 const updatedAt = ref<string | null>(null)
-const loadError = ref<string | null>(null)
-
-function getLocaleLoadErrorMessage(): string {
-  if (locale.value === 'zh-TW') {
-    return '統計資料目前無法載入。若在本機開發，請使用 wrangler pages dev 啟動，才能訪問 /api/stats/*。'
-  }
-  if (locale.value === 'en') {
-    return 'Stats data is currently unavailable. In local development, please run with wrangler pages dev so /api/stats/* works.'
-  }
-  if (locale.value === 'ja') {
-    return '統計データを読み込めません。ローカル開発では wrangler pages dev で起動して /api/stats/* にアクセスしてください。'
-  }
-  return '统计数据暂时无法加载。本地开发请使用 wrangler pages dev 启动，才能访问 /api/stats/*。'
-}
 
 async function fetchStatsJson(url: string) {
   const response = await fetch(url, {
@@ -162,7 +148,10 @@ onMounted(async () => {
     updatedAt.value = overviewJson.updatedAt ?? archetypesJson.updatedAt ?? charactersJson.updatedAt ?? null
   } catch (err) {
     console.error('Failed to load stats:', err)
-    loadError.value = getLocaleLoadErrorMessage()
+    overview.value = { totalSubmissions: 0, todaySubmissions: 0, last24hSubmissions: 0 }
+    archetypes.value = []
+    characters.value = []
+    updatedAt.value = null
   } finally {
     loading.value = false
   }
@@ -198,12 +187,6 @@ onMounted(async () => {
     </section>
 
     <template v-else>
-      <section v-if="loadError" class="stats-section" v-reveal>
-        <div class="container">
-          <div class="error-card">{{ loadError }}</div>
-        </div>
-      </section>
-
       <!-- Overview cards -->
       <section class="stats-section" v-reveal>
         <div class="container">

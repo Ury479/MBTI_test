@@ -7,7 +7,6 @@ import AppIcon from '../components/AppIcon.vue'
 import { useShare } from '../composables/useShare'
 import { useSeo } from '../composables/useSeo'
 import { useQuiz } from '../composables/useQuiz'
-import { socialIcons, type SocialIconBrand } from '../data/socialIcons'
 import { useI18n } from '../i18n'
 import { getHiddenCharacterNote, getHiddenCharacterTags, getHiddenCharacterTitle, getLocalizedCharacterName, getLocalizedCharacterSeries, isHiddenCharacter } from '../i18n/characters'
 import { getCharacterRarityMeta } from '../utils/characterRarity'
@@ -221,60 +220,6 @@ const displayTags = computed(() => {
 const displayCode = computed(() => result.value?.code ?? result.value?.mbtiCode ?? '')
 const displayProbability = computed(() => formatCharacterProbability(result.value?.matchProbability ?? 0))
 const resultThemeColor = computed(() => primaryCharacter.value?.accent ?? result.value?.archetype.accent ?? '#e2ad3b')
-type CreatorLink = {
-  id: string
-  brand: SocialIconBrand
-  label: string
-  href: string
-  badgeStyle: Record<string, string>
-}
-
-const creatorLinks = computed<CreatorLink[]>(() => ([
-  {
-    id: 'xiaohongshu',
-    brand: 'xiaohongshu',
-    label: t('result.creatorLinks.items.xiaohongshu'),
-    href: 'http://xhslink.com/o/23CXgQXWL85',
-    badgeStyle: {
-      '--creator-icon-bg': socialIcons.xiaohongshu.background,
-      '--creator-icon-color': socialIcons.xiaohongshu.accent,
-      '--creator-icon-border': '#f3c9d3',
-    },
-  },
-  {
-    id: 'threads',
-    brand: 'threads',
-    label: t('result.creatorLinks.items.threads'),
-    href: 'https://www.threads.com/@tmxk39/post/DXMWAolETft?xmt=AQF0FQvz-R6ZtizfBRGlitwi5hRbV72jUSAnRctBOuPsF-Fm-nhZfUmRdPB4F-LBtxQb80AY&slof=1',
-    badgeStyle: {
-      '--creator-icon-bg': socialIcons.threads.background,
-      '--creator-icon-color': socialIcons.threads.accent,
-      '--creator-icon-border': '#d7dde2',
-    },
-  },
-  {
-    id: 'douyin',
-    brand: 'douyin',
-    label: t('result.creatorLinks.items.douyin'),
-    href: 'https://v.douyin.com/SCrImBFJouI/',
-    badgeStyle: {
-      '--creator-icon-bg': socialIcons.douyin.background,
-      '--creator-icon-color': socialIcons.douyin.accent,
-      '--creator-icon-border': '#c6e4ec',
-    },
-  },
-  {
-    id: 'bilibili',
-    brand: 'bilibili',
-    label: t('result.creatorLinks.items.bilibili'),
-    href: 'https://b23.tv/rdaQkwA',
-    badgeStyle: {
-      '--creator-icon-bg': socialIcons.bilibili.background,
-      '--creator-icon-color': socialIcons.bilibili.accent,
-      '--creator-icon-border': '#d5daf6',
-    },
-  },
-]))
 function hexToRgb(hex: string) {
   const normalized = hex.replace('#', '')
   const full = normalized.length === 3
@@ -704,10 +649,6 @@ async function handleFeedbackSubmit() {
                 <svg style="width: 18px; height: 18px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                 {{ t('result.sponsorHero') }}
               </RouterLink>
-              <a href="https://github.com/tianxingleo/ACGTI" target="_blank" rel="noopener noreferrer" class="action-btn ghost" style="text-decoration: none;">
-                <svg style="width: 18px; height: 18px;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                GitHub Star
-              </a>
             </div>
           </div>
           <p v-if="share.feedback.value" class="hero-feedback">{{ share.feedback.value }}</p>
@@ -1097,45 +1038,6 @@ async function handleFeedbackSubmit() {
           <p class="relay-hint">{{ t('result.relayHint') }}</p>
         </div>
 
-        <div class="sidebar-card project-card">
-          <p class="small-title">{{ t('result.ossTitle') }}</p>
-          <p style="margin: 8px 0 12px; font-size: 14px; line-height: 1.5; color: #5f6b75;">
-            {{ t('result.ossCopy') }}
-          </p>
-          <a href="https://github.com/tianxingleo/ACGTI" target="_blank" rel="noopener noreferrer" class="project-link" style="display: flex; align-items: center; justify-content: center; gap: 6px; background: #3ba17c; color: white; border-radius: 20px; padding: 6px 12px; font-weight: 600; text-decoration: none;">
-            <svg style="width: 14px; height: 14px;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-            {{ t('result.ossButton') }}
-          </a>
-          <p class="project-cta">
-            {{ t('result.ossHint') }}
-            <a href="https://github.com/tianxingleo/ACGTI/issues" target="_blank" rel="noopener noreferrer">{{ t('result.ossIssue') }}</a>
-          </p>
-        </div>
-
-        <div class="sidebar-card creator-card">
-          <p class="small-title">{{ t('result.creatorLinks.title') }}</p>
-          <p class="creator-copy">{{ t('result.creatorLinks.copy') }}</p>
-          <div class="creator-links">
-            <a
-              v-for="item in creatorLinks"
-              :key="item.id"
-              :href="item.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="creator-link"
-            >
-              <span class="creator-link-main">
-                <span class="creator-link-icon" :style="item.badgeStyle" aria-hidden="true">
-                  <svg :viewBox="socialIcons[item.brand].viewBox" fill="currentColor">
-                    <path v-for="path in socialIcons[item.brand].paths" :key="path" :d="path" />
-                  </svg>
-                </span>
-                <span class="creator-link-label">{{ item.label }}</span>
-              </span>
-              <span class="creator-link-action">{{ t('result.creatorLinks.action') }}</span>
-            </a>
-          </div>
-        </div>
       </aside>
     </div>
   </div>
@@ -2129,118 +2031,8 @@ async function handleFeedbackSubmit() {
   font-weight: 700;
 }
 
-.creator-card {
-  background: linear-gradient(180deg, #ffffff, #f6fbf8);
-  border-color: #dde8e2;
-}
-
-.creator-copy {
-  margin: 10px 0 0;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #5f6b75;
-}
-
-.creator-links {
-  display: grid;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-.creator-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid #dce7e0;
-  border-radius: 16px;
-  background: #ffffff;
-  color: #2f3a45;
-  text-decoration: none;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-}
-
-.creator-link:hover {
-  border-color: #b9d7c7;
-  box-shadow: 0 12px 24px rgba(51, 164, 116, 0.08);
-  transform: translateY(-1px);
-}
-
-.creator-link-main {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.creator-link-icon {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 11px;
-  border: 1px solid var(--creator-icon-border, #dce7e0);
-  background: var(--creator-icon-bg, #f3f8f5);
-  color: var(--creator-icon-color, #3b4b46);
-  flex: none;
-}
-
-.creator-link-icon svg {
-  width: 18px;
-  height: 18px;
-}
-
-.creator-link-label {
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.creator-link-action {
-  color: #33a474;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .sidebar-export-btn {
   border-color: transparent !important;
-}
-
-.project-card {
-  text-align: left;
-}
-
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 6px;
-  color: #33a474;
-  font-weight: 700;
-  font-size: 14px;
-  text-decoration: none;
-}
-
-.project-link:hover {
-  text-decoration: underline;
-}
-
-.project-cta {
-  margin: 6px 0 0;
-  font-size: 12px;
-  color: #7b8690;
-  font-weight: 600;
-}
-
-.project-cta a {
-  color: #3ba17c;
-  text-decoration: none;
-}
-
-.project-cta a:hover {
-  text-decoration: underline;
 }
 
 @media (min-width: 960px) {
